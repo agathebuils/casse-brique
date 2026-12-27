@@ -168,6 +168,37 @@ class Brique:
             self.vie -= 1
         return touche  
 
+
+class Game_over:
+    def __init__(self):
+        self.score = jeu.score
+        self.go = False
+
+    def affichage (self):
+            """affiche l'écran game over """
+            screen.fill(NOIR)
+    
+            textego, rect = myBigFont.render("GAME OVER", BLANC,1) 
+            rect.center = (width//2,height //2- 60)
+            screen.blit(textego, rect)
+    
+            texte, rect = myfont.render(f"Score : {jeu.score}", BLANC,1) 
+            rect.center = (width//2,height//2)
+            screen.blit(texte, rect)
+
+    def gestion_evenements_go(self):
+            #gestion des événements
+            for event in p.event.get():
+                print(p.KEYUP)
+                if event.type == p.QUIT: s.exit()#pour quitter
+                elif event.type == p.KEYUP:#pour une touche appuyée
+                    gameover.restart()
+
+    def restart(self):
+            print("restart")
+
+
+
 class Jeu:
     def liste_briques (self):
         """crée une liste qui corespond à toutes les briques"""
@@ -186,11 +217,10 @@ class Jeu:
         self.balle = Balle()
         self.raquette = Raquette()
         self.liste_briques()
-        self.go = False
 
     def gestion_evenements(self):
         if self.vie <= 0: # si on as plus de vie , on fait game over
-            self.go = True
+            gameover.go = True
     
         #gestion des événements
         for event in p.event.get():
@@ -237,39 +267,19 @@ class Jeu:
             if element.en_vie():
                     element.afficher()
 
-    def game_over (self):
-        """affiche l'écran game over """
-        screen.fill(NOIR)
 
-        textego, rect = myBigFont.render("GAME OVER", BLANC,1) 
-        rect.center = (width//2,height //2- 60)
-        screen.blit(textego, rect)
-
-        texte, rect = myfont.render(f"Score : {self.score}", BLANC,1) 
-        rect.center = (width//2,height//2)
-        screen.blit(texte, rect)
-
-    def gestion_evenements_go(self):
-        #gestion des événements
-        for event in p.event.get():
-            print(p.KEYUP)
-            if event.type == p.QUIT: s.exit()#pour quitter
-            elif event.type == p.KEYUP:#pour une touche appuyée
-                self.restart()
-
-    def restart(self):
-        print("restart")
 
 jeu =Jeu()
+gameover = Game_over()
 
 while True:
-    if jeu.go == False:
+    if gameover.go == False:
         jeu.gestion_evenements()
         jeu.mise_a_jour()
         jeu.affichage()
-    if jeu.go == True:
-        jeu.game_over()
-        jeu.gestion_evenements_go()
+    if gameover.go == True:
+        gameover.affichage()
+        gameover.gestion_evenements_go()
 
     p.display.flip()# envoi image à carte graphique
     clock.tick(60)# attend pour avoir 60 images/s
