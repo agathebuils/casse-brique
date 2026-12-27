@@ -255,8 +255,10 @@ class Jeu:
             print(p.KEYUP)
             if event.type == p.QUIT: s.exit()#pour quitter
             elif event.type == p.KEYUP:#pour une touche appuyée
-                print("restart")
-                #self.restart()
+                self.restart()
+
+    def restart(self):
+        print("restart")
 
 jeu =Jeu()
 
