@@ -175,27 +175,29 @@ class Game_over:
         self.go = False
 
     def affichage (self):
-            """affiche l'écran game over """
-            screen.fill(NOIR)
-    
-            textego, rect = myBigFont.render("GAME OVER", BLANC,1) 
-            rect.center = (width//2,height //2- 60)
-            screen.blit(textego, rect)
-    
-            texte, rect = myfont.render(f"Score : {jeu.score}", BLANC,1) 
-            rect.center = (width//2,height//2)
-            screen.blit(texte, rect)
+        """affiche l'écran game over """
+        screen.fill(NOIR)
+
+        textego, rect = myBigFont.render("GAME OVER", BLANC,1) 
+        rect.center = (width//2,height //2- 60)
+        screen.blit(textego, rect)
+
+        texte, rect = myfont.render(f"Score : {jeu.score}", BLANC,1) 
+        rect.center = (width//2,height//2)
+        screen.blit(texte, rect)
 
     def gestion_evenements_go(self):
-            #gestion des événements
-            for event in p.event.get():
-                print(p.KEYUP)
-                if event.type == p.QUIT: s.exit()#pour quitter
-                elif event.type == p.KEYUP:#pour une touche appuyée
-                    gameover.restart()
+        #gestion des événements
+        for event in p.event.get():
+            print(p.KEYUP)
+            if event.type == p.QUIT: s.exit()#pour quitter
+            elif event.type == p.KEYUP:#pour une touche appuyée
+                self.restart()
 
     def restart(self):
-            print("restart")
+        global jeu
+        jeu = Jeu()
+        gameover.go = False
 
 
 
@@ -269,7 +271,12 @@ class Jeu:
 
 
 
-jeu =Jeu()
+
+#############################################################################################################
+#                                                CORP DU JEU                                                #     
+#############################################################################################################
+
+jeu = Jeu()
 gameover = Game_over()
 
 while True:
@@ -283,5 +290,3 @@ while True:
 
     p.display.flip()# envoi image à carte graphique
     clock.tick(60)# attend pour avoir 60 images/s
-
-
