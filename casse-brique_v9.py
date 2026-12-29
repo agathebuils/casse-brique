@@ -79,10 +79,14 @@ class Balle:
 
 
 
-class couleur :
+class Couleur :
     def __init__(self) -> None:
         self.c_rose =["rose","Cerise","fushia","Héliotrope","Magenta"] #l'indice + 1 correspond au nombre de vie de la brique
-        self.c_bonus = ["rouge","vert", "orange","Aigue-marine"]
+        self.c_bonus = ["rouge" # ralenti la balle
+                        ,"vert" # donne 1 vie supplémentaire
+                        , "orange" # accelere la balle
+                        ,"Aigue-marine" # donne 30 points
+                        ]
 
     def c_aleatoire(self):
         return r.choice(self.c_rose + self.c_bonus)
@@ -94,24 +98,33 @@ class couleur :
         return self.couleurs[c]
 
 
-    def nb_vie(self,c:str):
+    def nb_vie(self,c:str) :
         """renvoi le nombre de vie par rapport à la couleur """
         if c == "rose":
             return 1
-        if c == "Cerise":
+        elif c == "Cerise":
             return 2
-        if c == "fushia":
+        elif c == "fushia":
             return 3
-        if c == "Héliotrope":
+        elif c == "Héliotrope":
             return 4
-        if c == "Magenta":
+        elif c == "Magenta":
             return 5
-    
+        else:
+            return 1
 
+    def bonus(self, c):
+        """gere les bonus """
+        if c == "rouge":
+            balle.vitesse -= 1 # ralenti la balle
+        if c == "vert":
+            jeu.vie += 1   # donne 1 vie supplémentaire
+        if c == "orange" :
+            balle.vitesse += 1  # accelere la balle
+        if c == "Aigue-marine":
+            jeu.score += 30 # donne 30 points
         
     
-    
-
 
 
 class Raquette:
@@ -145,11 +158,11 @@ class Brique:
     def __init__(self,x,y):
         self.x = x
         self.y = y
-        self.vie = 1
         self.longueur = 5 * RAYON_BALLE
         self.largeur = 3 * RAYON_BALLE
-        self.nom_couleur = c_aleatoire()
-        self.couleur = ref_couleur(self.nom_couleur)
+        self.nom_couleur = couleur.c_aleatoire()
+        self.couleur = couleur.ref_couleur(self.nom_couleur)
+        self.vie = couleur.nb_vie(self.nom_couleur)
 
     def en_vie(self):
         return self.vie > 0
@@ -185,9 +198,11 @@ class Brique:
                 else: # a gauche
                     balle.vx = -balle.vx
         if touche:
+            couleur.bonus(self.nom_couleur)
             jeu.score += 10
             self.vie -= 1
-            self.nom_couleur = c_rose[self.vie]
+            self.nom_couleur = couleur.c_rose[self.vie -1]
+            self.couleur = couleur.ref_couleur(self.nom_couleur)
         return touche  
 
 
@@ -297,9 +312,10 @@ class Jeu:
 #############################################################################################################
 #                                                CORP DU JEU                                                #     
 #############################################################################################################
-
+couleur = Couleur() 
 jeu = Jeu()
 gameover = Game_over()
+balle = Balle()
 
 while True:
     if gameover.go == False:
