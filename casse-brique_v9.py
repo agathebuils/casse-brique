@@ -78,19 +78,39 @@ class Balle:
 
 
 
-def c_aleatoire():
-    c_rose =["rose","Cerise","fushia","Héliotrope","Magenta"]
-    return ref_couleur(r.choice(c_rose))
+
+class couleur :
+    def __init__(self) -> None:
+        self.c_rose =["rose","Cerise","fushia","Héliotrope","Magenta"] #l'indice + 1 correspond au nombre de vie de la brique
+        self.c_bonus = ["rouge","vert", "orange","Aigue-marine"]
+
+    def c_aleatoire(self):
+        return r.choice(self.c_rose + self.c_bonus)
+
+    def ref_couleur(self,c):
+        """renvoi le code rgb de la couleur"""
+        # https://www.toutes-les-couleurs.com/code-couleur-rvb.php : lien du site   avec code couleurs
+        self.couleurs= {"rose":(253, 108, 158),"Cerise":(222, 49, 99),"fushia":(253, 63, 146),"Héliotrope":(223, 115, 255),"Magenta":(255, 0, 255), "rouge": (255, 0, 0) ,"vert":(159, 232, 85),"orange":(237, 127, 16),"Aigue-marine":(121, 248, 248)}
+        return self.couleurs[c]
 
 
+    def nb_vie(self,c:str):
+        """renvoi le nombre de vie par rapport à la couleur """
+        if c == "rose":
+            return 1
+        if c == "Cerise":
+            return 2
+        if c == "fushia":
+            return 3
+        if c == "Héliotrope":
+            return 4
+        if c == "Magenta":
+            return 5
+    
 
-
-def ref_couleur(c):
-    # https://www.toutes-les-couleurs.com/code-couleur-rvb.php : lien du site   avec code couleurs
-    couleurs= {"rose":(253, 108, 158),"Cerise":(222, 49, 99),"fushia":(253, 63, 146),"Héliotrope":(223, 115, 255),"Magenta":(255, 0, 255)}
-    return couleurs[c]
-
-
+        
+    
+    
 
 
 
@@ -128,7 +148,8 @@ class Brique:
         self.vie = 1
         self.longueur = 5 * RAYON_BALLE
         self.largeur = 3 * RAYON_BALLE
-        self.couleur = c_aleatoire()
+        self.nom_couleur = c_aleatoire()
+        self.couleur = ref_couleur(self.nom_couleur)
 
     def en_vie(self):
         return self.vie > 0
@@ -166,6 +187,7 @@ class Brique:
         if touche:
             jeu.score += 10
             self.vie -= 1
+            self.nom_couleur = c_rose[self.vie]
         return touche  
 
 
