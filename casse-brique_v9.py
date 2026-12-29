@@ -2,11 +2,11 @@ import random as r,sys as s, pygame as p, pygame.freetype as f , math as m
 
 # à faire:
 """ - afficher nombre de vie (fait)
-    - faire la page game over
+    - faire la page game over (fait)
     - faire écran d'acceuil 
-    - faire théme couleurs
-    - faire jeux à deux 
-    - ajouter bonus + niveaux 
+    - faire théme couleurs (abandonner)
+    - faire jeux à deux (abandonner)
+    - ajouter bonus + niveaux (fait)
    """
 
 
@@ -89,7 +89,8 @@ class Couleur :
                         ]
 
     def c_aleatoire(self):
-        return r.choice(self.c_rose + self.c_bonus)
+        """défini aléatoirement la couleur de la brique avec une chance sur 4 d'avoir une brique avec bonus"""
+        return r.choice(self.c_rose + self.c_rose + self.c_rose + self.c_bonus)
 
     def ref_couleur(self,c):
         """renvoi le code rgb de la couleur"""
@@ -260,6 +261,9 @@ class Jeu:
     def gestion_evenements(self):
         if self.vie <= 0: # si on as plus de vie , on fait game over
             gameover.go = True
+
+        if self.briques == []: # si il n'y as plus de brique , on remet toutes les briques 
+            self.liste_briques()
     
         #gestion des événements
         for event in p.event.get():
